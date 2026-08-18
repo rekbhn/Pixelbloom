@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Pixelbloom</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<div id="container" class="shape-square"></div>
+
+	<div id="menu" class="menu">
+		<div class="menu__header">
+			<span class="menu__title">Pixelbloom</span>
+			<button id="menu-toggle" class="menu__toggle" aria-expanded="true" aria-controls="menu-body">&minus;</button>
+		</div>
+
+		<div id="menu-body" class="menu__body">
+			<label class="menu__field">
+				<span>Shape</span>
+				<select id="shape-select">
+					<option value="square">Square</option>
+					<option value="rounded">Rounded square</option>
+					<option value="dot">Dot</option>
+					<option value="diamond">Diamond</option>
+					<option value="triangle">Triangle</option>
+					<option value="hexagon">Hexagon</option>
+					<option value="star">Star</option>
+					<option value="plus">Plus</option>
+				</select>
+			</label>
+
+			<label class="menu__field">
+				<span>Size <output id="size-value">16px</output></span>
+				<input id="size-range" type="range" min="8" max="48" step="2" value="16">
+			</label>
+
+			<div class="menu__field">
+				<span>Tool</span>
+				<div class="menu__row">
+					<button id="tool-draw" class="menu__button is-active" data-tool="draw">Draw</button>
+					<button id="tool-erase" class="menu__button" data-tool="erase">Erase</button>
+				</div>
+			</div>
+
+			<label class="menu__field">
+				<span>Eraser</span>
+				<select id="eraser-size">
+					<option value="1">1 cell</option>
+					<option value="3">3 &times; 3 cells</option>
+					<option value="5">5 &times; 5 cells</option>
+					<option value="7">7 &times; 7 cells</option>
+				</select>
+			</label>
+
+			<div class="menu__field">
+				<span>Ink</span>
+				<div id="palette" class="palette">
+					<button class="swatch swatch--random is-active" data-color="random" title="Random" aria-label="Random color"></button>
+					<button class="swatch" data-color="#e74c3c" style="--swatch: #e74c3c" aria-label="Red"></button>
+					<button class="swatch" data-color="#8e44ad" style="--swatch: #8e44ad" aria-label="Purple"></button>
+					<button class="swatch" data-color="#3498db" style="--swatch: #3498db" aria-label="Blue"></button>
+					<button class="swatch" data-color="#e67e22" style="--swatch: #e67e22" aria-label="Orange"></button>
+					<button class="swatch" data-color="#2ecc71" style="--swatch: #2ecc71" aria-label="Green"></button>
+					<button class="swatch" data-color="#ffffff" style="--swatch: #ffffff" aria-label="White"></button>
+					<input id="custom-color" class="swatch swatch--custom" type="color" value="#ff00aa" title="Custom color" aria-label="Custom color">
+				</div>
+			</div>
+
+			<div class="menu__row">
+				<button id="export-png" class="menu__button">Export PNG</button>
+				<button id="export-svg" class="menu__button">Export SVG</button>
+			</div>
+
+			<button id="clear-btn" class="menu__button">Clear drawing</button>
+
+			<p class="menu__hint">Hover to shimmer. Hold the left mouse button to use the selected tool; the right button always erases.</p>
+		</div>
+	</div>
+
+	<script src="script.js"></script>
+</body>
+</html>

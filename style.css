@@ -1,0 +1,254 @@
+* {
+	box-sizing: border-box;
+}
+
+body {
+	background: #111;
+	margin: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 100vh;
+	overflow: hidden;
+	font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+	user-select: none;
+}
+
+#container {
+	--square-size: 16px;
+	--gap: 2px;
+	--cell: calc(var(--square-size) + var(--gap) * 2);
+	display: flex;
+	align-items: center;
+	align-content: center;
+	justify-content: center;
+	flex-wrap: wrap;
+	width: 100vw;
+	height: 100vh;
+	overflow: hidden;
+	cursor: crosshair;
+}
+
+#container.tool-erase {
+	cursor: cell;
+}
+
+/* The square itself is a full, gapless cell so a fast drag never slips between
+   shapes; the ::before holds the visible (and possibly clipped) shape. */
+.square {
+	position: relative;
+	width: var(--cell);
+	height: var(--cell);
+	flex: 0 0 auto;
+}
+
+.square::before {
+	content: '';
+	position: absolute;
+	inset: var(--gap);
+	background: var(--sq-color, #1d1d1d);
+	box-shadow: var(--sq-shadow, 0 0 2px #000);
+	transition: background 2s ease, box-shadow 2s ease;
+}
+
+.square:hover::before {
+	transition-duration: 0s;
+}
+
+/* SHAPES */
+.shape-rounded .square::before {
+	border-radius: 25%;
+}
+
+.shape-dot .square::before {
+	border-radius: 50%;
+}
+
+.shape-diamond .square::before {
+	clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+.shape-triangle .square::before {
+	clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+}
+
+.shape-hexagon .square::before {
+	clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+}
+
+.shape-star .square::before {
+	clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+.shape-plus .square::before {
+	clip-path: polygon(35% 0%, 65% 0%, 65% 35%, 100% 35%, 100% 65%, 65% 65%, 65% 100%, 35% 100%, 35% 65%, 0% 65%, 0% 35%, 35% 35%);
+}
+
+/* MENU */
+.menu {
+	position: fixed;
+	top: 16px;
+	left: 16px;
+	width: 220px;
+	padding: 12px 14px;
+	border-radius: 12px;
+	background: rgba(20, 20, 20, 0.82);
+	border: 1px solid #2f2f2f;
+	box-shadow: 0 12px 30px -18px #000;
+	backdrop-filter: blur(6px);
+	color: #d8d8d8;
+	font-size: 13px;
+	z-index: 10;
+}
+
+.menu__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.menu__title {
+	font-size: 12px;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: #8b8b8b;
+}
+
+.menu__toggle {
+	background: none;
+	border: 0;
+	color: #8b8b8b;
+	cursor: pointer;
+	font-size: 18px;
+	line-height: 1;
+	padding: 0 4px;
+}
+
+.menu__toggle:hover {
+	color: #fff;
+}
+
+.menu__body {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin-top: 12px;
+}
+
+.menu.is-collapsed .menu__body {
+	display: none;
+}
+
+.menu__field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.menu__field > span {
+	display: flex;
+	justify-content: space-between;
+	color: #8b8b8b;
+}
+
+.menu select {
+	background: #1d1d1d;
+	border: 1px solid #333;
+	border-radius: 6px;
+	color: #eee;
+	padding: 6px 8px;
+	font: inherit;
+	cursor: pointer;
+}
+
+.menu input[type='range'] {
+	accent-color: #3498db;
+	width: 100%;
+	cursor: pointer;
+}
+
+.palette {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.swatch {
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	border: 2px solid transparent;
+	background: var(--swatch, #1d1d1d);
+	cursor: pointer;
+	padding: 0;
+}
+
+.swatch--random {
+	background: conic-gradient(#e74c3c, #8e44ad, #3498db, #e67e22, #2ecc71, #e74c3c);
+}
+
+.swatch.is-active {
+	border-color: #fff;
+}
+
+/* The native color input is the swatch itself, so its own color is always in sync. */
+.swatch--custom {
+	-webkit-appearance: none;
+	appearance: none;
+	background: none;
+	overflow: hidden;
+}
+
+.swatch--custom::-webkit-color-swatch-wrapper {
+	padding: 0;
+}
+
+.swatch--custom::-webkit-color-swatch {
+	border: none;
+	border-radius: 50%;
+}
+
+.swatch--custom::-moz-color-swatch {
+	border: none;
+	border-radius: 50%;
+}
+
+.menu__row {
+	display: flex;
+	gap: 6px;
+}
+
+.menu__row .menu__button {
+	flex: 1;
+}
+
+.menu__button {
+	background: #1d1d1d;
+	border: 1px solid #333;
+	border-radius: 6px;
+	color: #eee;
+	cursor: pointer;
+	font: inherit;
+	padding: 7px 10px;
+}
+
+.menu__button:hover {
+	background: #2a2a2a;
+}
+
+.menu__button.is-active {
+	border-color: #fff;
+	color: #fff;
+}
+
+.menu__button:disabled {
+	color: #777;
+	cursor: default;
+}
+
+.menu__hint {
+	margin: 0;
+	color: #777;
+	font-size: 11px;
+	line-height: 1.5;
+}
